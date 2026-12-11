@@ -165,7 +165,7 @@ static ssize_t sel_write_enforce(struct file *file, const char __user *buf,
 		ret = of_property_read_u32(selnode, "sel_boot_state", &dummy);
 		if (!ret) {
 			if ((dummy == 0) || (dummy == 1)) {
-				pr_info("SELinux boot state is: %s\n", dummy);
+				pr_info("SELinux boot state is: %d\n", dummy);
 				sel_boot_state = dummy;
 			} else {
 				pr_info("Wrong value detected at SELinux node. Leaving SELinux as it is\n");
@@ -1280,7 +1280,7 @@ static int sel_make_bools(void)
 		if (len >= PAGE_SIZE)
 			goto out;
 
-		isec = (struct inode_security_struct *)inode->i_security;
+		isec = selinux_inode(inode);
 		ret = security_genfs_sid("selinuxfs", page, SECCLASS_FILE, &sid);
 		if (ret)
 			goto out;
@@ -1822,7 +1822,7 @@ static int sel_fill_super(struct super_block *sb, void *data, int silent)
 		goto err;
 
 	inode->i_ino = ++sel_last_ino;
-	isec = (struct inode_security_struct *)inode->i_security;
+	isec = selinux_inode(inode);
 	isec->sid = SECINITSID_DEVNULL;
 	isec->sclass = SECCLASS_CHR_FILE;
 	isec->initialized = 1;

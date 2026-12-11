@@ -141,7 +141,7 @@
 
 	selinux {
 		/* 0: enforcing boot, 1: permissive boot */
-		sel_boot_state = <0>;
+		sel_boot_state = <1>;
 	};
 
 	cpus {
@@ -728,7 +728,7 @@
 		clock-names = "gate_speedy";
 		status = "disabled";
 		audio_codec_cod3035x: cod3035x@03 {
-			eureka_kernel_variant = <2>;
+			eureka_kernel_variant = <0>;
 		};
 	};
 
