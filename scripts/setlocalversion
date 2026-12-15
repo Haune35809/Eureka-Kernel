@@ -148,13 +148,18 @@ else
 fi
 
 # localversion* files in the build and source directory
-res="$(collect_files localversion*)"
+localversion="$(collect_files localversion*)"
+res="$localversion"
 if test ! "$srctree" -ef .; then
-	res="$res$(collect_files "$srctree"/localversion*)"
+	localversion="$(collect_files "$srctree"/localversion*)"
+	res="$res$localversion"
 fi
 
 # CONFIG_LOCALVERSION and LOCALVERSION (if set)
-res="${res}${CONFIG_LOCALVERSION}${LOCALVERSION}_$(git -C "$srctree" rev-parse --abbrev-ref HEAD)"
+res="${res}${CONFIG_LOCALVERSION}${LOCALVERSION}"
+if test -z "$res"; then
+	res="_$(git -C "$srctree" rev-parse --abbrev-ref HEAD)"
+fi
 
 # scm version string if not at a tagged commit
 if test "$CONFIG_LOCALVERSION_AUTO" = "y"; then
